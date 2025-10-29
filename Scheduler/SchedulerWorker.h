@@ -1,0 +1,52 @@
+//
+// Created by promitheas on 25/10/2025.
+//
+
+#ifndef HYPERFACTORY_SCHEDULERWORKER_H
+#define HYPERFACTORY_SCHEDULERWORKER_H
+#include <cstddef>
+#include <pthread.h>
+#include <set>
+
+#include "../WorldChunk.h"
+
+class WorldChunk;
+class WorldChunkCluster;
+class SchedulerKernel;
+
+class SchedulerWorker {
+private:
+    std::set<WorldChunk*> secured_chunks;
+    static constexpr size_t max_runs = 3;
+    static void* ThreadInit(void* arg);
+    void WorkerLoop();
+    bool TickChunk(WorldChunk *chunk);
+    WorldChunkCluster * TickCluster(WorldChunkCluster * cluster);
+    [[nodiscard]] size_t _next_queue(size_t nid) const;
+public:
+    pthread_mutex_t worker_mutex = PTHREAD_MUTEX_INITIALIZER;
+    pthread_cond_t worker_cond = PTHREAD_COND_INITIALIZER;
+    pthread_t thread;
+    SchedulerKernel* kernel;
+    size_t id;
+
+    bool TryLockChunk(WorldChunk *const chunk) {
+        if (chunk->TryLockMutex()) {
+            secured_chunks.insert(chunk);
+            return true;
+        }
+        return false;
+    }
+
+    void ReleaseChunks() {
+        for (WorldChunk *chunk : secured_chunks) {
+            chunk->UnlockMutex();
+        }
+        secured_chunks.clear();
+    }
+    void SpawnThread();
+    SchedulerWorker(SchedulerKernel* kernel, size_t id);
+};
+
+
+#endif //HYPERFACTORY_SCHEDULERWORKER_H
