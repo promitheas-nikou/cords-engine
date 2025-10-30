@@ -12,12 +12,12 @@ int main(int argc, char** argv) {
     size_t startz = 0;
     int d,w;
     //scanf("%d %d",&d,&w);
-    size_t endx = 1<<12;
+    size_t endx = 1<<10;
     size_t endy = 1<<10;
     size_t endz = 1<<10;
     WorldBlockFactory::Initialize();
 
-    world->InitializeKernel(10);
+    world->InitializeKernel(1);
     world->Generate(w,startx>>4,starty>>4,startz>>4,
         endx>>4,endy>>4,endz>>4);
     SerialWriter writer = SerialWriter::open_file("test.cnk");

@@ -55,8 +55,8 @@ void SchedulerWorker::WorkerLoop() {
 }
 
 void __TEST_EXTRA_WORK() {
-    uint32_t p=1;
-    for (uint32_t i=1;i<10000;++i)
+    volatile uint32_t p=1;
+    for (uint32_t i=1;i<1000;++i)
         p*=i;
 }
 
@@ -64,7 +64,7 @@ bool SchedulerWorker::TickChunk(WorldChunk *const chunk) {
     if (!TryLockChunk(chunk))
         return false;
     // printf("Ticking %p\n",chunk);
-    // __TEST_EXTRA_WORK();
+    __TEST_EXTRA_WORK();
     //prepare
     for (const WorldBlock * const block: chunk->tick_blocks) {
         if (!block->PrepareTick(this))
