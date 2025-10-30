@@ -30,17 +30,26 @@ public:
         ChunkGen() = default;
         ~ChunkGen() = default;
     };
+    struct NothingPayload {
+        constexpr NothingPayload() = default;
+        constexpr ~NothingPayload() = default;
+    };
     union Payload {
         ClusterTick tick;
         ChunkGen gen;
-        Payload() = default;
-        ~Payload() = default;
+        NothingPayload nothing;
+        constexpr Payload() = default;
+        constexpr Payload(NothingPayload p): nothing{p} {} // NOLINT(*-explicit-constructor)
+        constexpr Payload(ClusterTick p): tick{p} {} // NOLINT(*-explicit-constructor)
+        constexpr Payload(ChunkGen p): gen{p} {} // NOLINT(*-explicit-constructor)
+        constexpr ~Payload() = default;
     };
     Payload payload;
 
-    SchedulerTask() = default;
-    SchedulerTask(const TaskType type, const Payload &payload): type{type}, payload{payload} {}
-    ~SchedulerTask() {
+    constexpr SchedulerTask(): payload() {}
+
+    constexpr SchedulerTask(const TaskType type, const Payload &payload): type{type}, payload{payload} {}
+    constexpr ~SchedulerTask() {
         switch (type) {
             case CLUSTER_TICK:
                 payload.tick.~ClusterTick();
@@ -48,31 +57,25 @@ public:
             case CHUNK_GEN:
                 payload.gen.~ChunkGen();
                 break;
+            case NO_MORE_TASKS:
+                break;
             default:
                 break;
         }
     }
-    static SchedulerTask make_cluster_tick(WorldChunkCluster* cluster) {
-        SchedulerTask task;
-        task.type = CLUSTER_TICK;
-        task.payload.tick.cluster = cluster;
-        return task;
+    static constexpr SchedulerTask make_cluster_tick(WorldChunkCluster* cluster) {
+        return {CLUSTER_TICK, ClusterTick(cluster)};
     }
 
-    static SchedulerTask make_chunk_gen(const Coords& coords) {
-        SchedulerTask task;
-        task.type = CHUNK_GEN;
-        task.payload.gen.chunk_coords = coords;
-        return task;
+    static constexpr SchedulerTask make_chunk_gen(const Coords& coords) {
+        return {CLUSTER_TICK, ChunkGen(coords)};
     }
 
-    static SchedulerTask make_no_more_tasks() {
-        SchedulerTask task;
-        task.type = NO_MORE_TASKS;
-        // ReSharper disable once CppSomeObjectMembersMightNotBeInitialized
-        return task;
+    static constexpr SchedulerTask make_no_more_tasks() {
+        return {NO_MORE_TASKS, NothingPayload()};
     }
 };
+
 
 
 #endif //HYPERFACTORY_SCHEDULERTASK_H

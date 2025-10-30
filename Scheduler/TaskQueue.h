@@ -14,98 +14,49 @@
 
 class TaskQueue {
 private:
+    std::queue<SchedulerTask> queue;
+public:
     pthread_mutex_t mutex;
     pthread_mutexattr_t mutexattr;
     pthread_cond_t cond = PTHREAD_COND_INITIALIZER;
-    std::queue<SchedulerTask> queue;
-public:
 
     TaskQueue() {
         pthread_mutexattr_init(&mutexattr);
         pthread_mutexattr_settype(&mutexattr, PTHREAD_MUTEX_ERRORCHECK);
         pthread_mutex_init(&mutex, &mutexattr);
     }
-    void lock() {
-        // printf("QUEUE LOCKING!\n");
-        // fflush(stdout);
-        int a;
-        // while (a=pthread_mutex_trylock(&mutex))
-        //         printf("ERROR: %s\n",strerror(a));
-        pthread_mutex_lock(&mutex);
-        // printf("QUEUE LOCKED!\n");
-    }
-
-    void unlock() {
-        pthread_mutex_unlock(&mutex);
-        // printf("QUEUE UNLOCKED!\n");
-        // fflush(stdout);
-    }
-
-    void wait() {
-        pthread_cond_wait(&cond, &mutex);
-    }
-
-    void locknwait() {
-        lock();
-        wait();
-        unlock();
-    }
-
-    void signal() {
-        pthread_cond_broadcast(&cond);
-    }
 
     /**
-     * NOT THREAD SAFE, HANDLE LOCKING AND UNLOCKING YOURSELF
+     * Locks the queue, and retrieves the next task, releasing the queue before exiting
+     * @return The next task, or NO_MORE_TASKS if the queue is empty
      */
-    void push(SchedulerTask task) {
+    SchedulerTask GetNextTask() {
+        pthread_mutex_lock(&mutex);
+        if (queue.empty()) {
+            pthread_mutex_unlock(&mutex);
+            return SchedulerTask::make_no_more_tasks();
+        }
+        SchedulerTask task = queue.front();
+        queue.pop();
+        pthread_mutex_unlock(&mutex);
+        return task;
+    }
+    bool Empty() {
+        pthread_mutex_lock(&mutex);
+        const bool r = queue.empty();
+        pthread_mutex_unlock(&mutex);
+        return r;
+    }
+    void Push(const SchedulerTask &task) {
         queue.push(task);
     }
 
-    /**
-     * NOT THREAD SAFE, HANDLE LOCKING AND UNLOCKING YOURSELF
-     */
-    SchedulerTask pop() {
-        if (queue.empty())
-            return SchedulerTask::make_no_more_tasks();
-        SchedulerTask task = queue.front();
-        queue.pop();
-        return task;
+    ~TaskQueue() {
+        pthread_mutexattr_destroy(&mutexattr);
+        pthread_mutex_destroy(&mutex);
+        pthread_cond_destroy(&cond);
     }
 
-    /**
-     * THREAD SAFE
-     */
-    void locknpush(SchedulerTask task) {
-        lock();
-        push(task);
-        unlock();
-    }
-
-    /**
-     * THREAD SAFE
-     */
-    SchedulerTask locknpop() {
-        lock();
-        SchedulerTask task = pop();
-        unlock();
-        return task;
-    }
-
-    bool is_empty() const {
-        return queue.empty();
-    }
-
-    size_t tasks_count() const {
-        return queue.size();
-    }
-
-    void wait_if_empty() {
-        lock();
-        if (is_empty())
-            wait();
-        unlock();
-    }
 };
 
 

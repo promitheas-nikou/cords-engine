@@ -24,30 +24,9 @@ public:
     void ScheduleChunkCreateArea();
     void ScheduleTick();
 
-    void WorkerStopping(size_t id) {
-        pthread_mutex_lock(&workers[id]->worker_mutex);
-        pthread_cond_broadcast(&workers[id]->worker_cond);
-        pthread_mutex_unlock(&workers[id]->worker_mutex);
-    }
+    void AwaitAllWorkers() const;
 
-    void WorkerStarting(size_t id) {
-        // pthread_mutex_lock(&worker_count_mutex);
-        // printf("Starting! %lu\n",id);
-        //worker_finished_count--;
-        // pthread_mutex_unlock(&worker_count_mutex);
-    }
-
-    SchedulerKernel(size_t workers_num): number_of_workers(workers_num), worker_finished_count(0) {
-        task_queues = new TaskQueue[workers_num];
-        workers = new SchedulerWorker *[workers_num];
-        for (size_t i = 0; i < workers_num; i++) {
-            workers[i] = new SchedulerWorker(this, i);
-        }
-        for (size_t i = 0; i < workers_num; i++) {
-            workers[i]->SpawnThread();
-        }
-        usleep(50000);
-    }
+    explicit SchedulerKernel(size_t workers_num);
 
     ~SchedulerKernel() {
         delete[] task_queues;
