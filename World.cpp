@@ -30,6 +30,7 @@ void World::TickWorld() {
 
     //scheduler.AwaitAll();
     kernel->ScheduleTick();
+    kernel->AwaitAllWorkers();
 
     printdiff("ticktime");
 }

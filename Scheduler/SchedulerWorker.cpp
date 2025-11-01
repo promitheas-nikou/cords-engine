@@ -11,25 +11,18 @@
 
 void * SchedulerWorker::ThreadInit(void *arg) {
     SchedulerWorker* self = static_cast<SchedulerWorker *>(arg);
+    pthread_mutex_lock(&self->worker_mutex);
+    self->status = WORKING;
+    pthread_cond_broadcast(&self->worker_cond);
+    pthread_mutex_unlock(&self->worker_mutex);
     self->WorkerLoop();
     return nullptr;
 }
-std::vector<double> start;
-std::vector<double> pop;
-std::vector<double> process;
 
-double get_time() {
-   timespec ts;
-    clock_gettime(CLOCK_REALTIME, &ts);
-    return ts.tv_sec + ts.tv_nsec * 1e-9;
-}
-void printdiff(const char *str);
 void SchedulerWorker::WorkerLoop() {
-    size_t cur_id = this->id;
     while (true) {
-        TaskQueue* cur_queue = &kernel->task_queues[cur_id];
-        debug_mark_time();
-        SchedulerTask task = cur_queue->locknpop();
+        TaskQueue* cur_queue = &kernel->task_queues[this->id];
+        SchedulerTask task = cur_queue->GetNextTask();
         // printf("tasks left %d\n",cur_queue->tasks_count());
         // debug_printdiff("locking");
 
@@ -43,9 +36,7 @@ void SchedulerWorker::WorkerLoop() {
                 this->TickCluster(task.payload.tick.cluster);
                 break;
             case SchedulerTask::NO_MORE_TASKS:
-                kernel->WorkerStopping(id);
-                cur_queue->locknwait();
-                kernel->WorkerStarting(id);
+                AwaitNewTasks();
                 break;
             default:
                 //ERROR
@@ -61,6 +52,7 @@ void __TEST_EXTRA_WORK() {
 }
 
 bool SchedulerWorker::TickChunk(WorldChunk *const chunk) {
+    // return true;
     if (!TryLockChunk(chunk))
         return false;
     // printf("Ticking %p\n",chunk);
@@ -85,7 +77,7 @@ bool SchedulerWorker::TickChunk(WorldChunk *const chunk) {
 }
 
 WorldChunkCluster * SchedulerWorker::TickCluster(WorldChunkCluster * const cluster) {
-    // printf("Got new target %p!\n",cluster);
+    // printf("Cluster: %p\n", cluster);
     size_t fails = cluster->remaining_targets;
     size_t total;
 
@@ -114,6 +106,58 @@ size_t SchedulerWorker::_next_queue(size_t nid) const {
     return nid;
 }
 
+/**
+ * Synchronization:
+ * Kernel = K
+ * Worker = W
+ * W: lock queue
+ * W: signal K
+ * W: unlock self
+ * K: worker done (-> await other worker)
+ * W: wait queue
+ * K: all operations done, requeueing
+ * K: lock, signal, unlock queue
+ * W: resume and unlock queue
+ * W: lock self (dont care if kernel beats us or not)
+ */
+void SchedulerWorker::AwaitNewTasks() {
+    TaskQueue* queue = &kernel->task_queues[id];
+
+    //secure queue
+    pthread_mutex_lock(&queue->mutex);
+    //signal own work done
+    pthread_cond_signal(&worker_cond);
+    //if kernel was waiting on cond, will now wait on lock
+    this->status = WAITING_TASKS;
+    pthread_mutex_unlock(&worker_mutex);
+    //in ANY kernel wakeup here!
+
+    //wait on queue
+    //kernel cant interrupt because we have lock
+    pthread_cond_wait(&queue->cond, &queue->mutex);
+    //releasing lock and waiting
+    pthread_mutex_unlock(&queue->mutex);
+
+    //restart own work
+    pthread_mutex_lock(&worker_mutex);
+    status = WORKING;
+    //maybe kernel will have locked already -> waiting on cond
+    //otherwise, waiting on lock
+}
+
+/**
+ * Synchronization:
+ * Kernel = K
+ * Worker = W
+ * K: lock
+ * W: spawn
+ * K: wait
+ * W: lock
+ * W: signal
+ * W: READY
+ * W: unlock
+ * K: READY
+ */
 void SchedulerWorker::SpawnThread() {
     pthread_create(&thread, nullptr, &SchedulerWorker::ThreadInit, this);
 }

@@ -23,7 +23,14 @@ private:
     bool TickChunk(WorldChunk *chunk);
     WorldChunkCluster * TickCluster(WorldChunkCluster * cluster);
     [[nodiscard]] size_t _next_queue(size_t nid) const;
+    void AwaitNewTasks();
 public:
+    enum WorkerStatus: uint8_t {
+        WAITING_TASKS = 0,
+        TASKS_FINISHED = 1,
+        WORKING = 2
+    };
+    WorkerStatus status;
     pthread_mutex_t worker_mutex = PTHREAD_MUTEX_INITIALIZER;
     pthread_cond_t worker_cond = PTHREAD_COND_INITIALIZER;
     pthread_t thread;
