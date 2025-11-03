@@ -2,8 +2,8 @@
 // Created by promitheas on 25/10/2025.
 //
 
-#ifndef HYPERFACTORY_TASKQUEUE_H
-#define HYPERFACTORY_TASKQUEUE_H
+#ifndef CORDS_ENGINE_TASKQUEUE_H
+#define CORDS_ENGINE_TASKQUEUE_H
 #include <cstdio>
 #include <queue>
 #include <pthread.h>
@@ -60,4 +60,4 @@ public:
 };
 
 
-#endif //HYPERFACTORY_TASKQUEUE_H
+#endif //CORDS_ENGINE_TASKQUEUE_H

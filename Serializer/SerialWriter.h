@@ -2,8 +2,8 @@
 // Created by promitheas on 24/10/2025.
 //
 
-#ifndef HYPERFACTORY_SERIALWRITER_H
-#define HYPERFACTORY_SERIALWRITER_H
+#ifndef CORDS_ENGINE_SERIALWRITER_H
+#define CORDS_ENGINE_SERIALWRITER_H
 #include <cstdint>
 #include <iostream>
 #include <memory>
@@ -85,4 +85,4 @@ public:
 };
 
 
-#endif //HYPERFACTORY_SERIALWRITER_H
+#endif //CORDS_ENGINE_SERIALWRITER_H

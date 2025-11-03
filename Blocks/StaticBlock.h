@@ -2,8 +2,8 @@
 // Created by promitheas on 23/10/2025.
 //
 
-#ifndef HYPERFACTORY_STATICBLOCK_H
-#define HYPERFACTORY_STATICBLOCK_H
+#ifndef CORDS_ENGINE_STATICBLOCK_H
+#define CORDS_ENGINE_STATICBLOCK_H
 #include "../WorldBlock.h"
 
 
@@ -31,4 +31,4 @@ public:
     ~GrassBlock() override = default;
 };
 
-#endif //HYPERFACTORY_STATICBLOCK_H
+#endif //CORDS_ENGINE_STATICBLOCK_H

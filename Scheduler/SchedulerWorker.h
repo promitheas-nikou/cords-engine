@@ -2,8 +2,8 @@
 // Created by promitheas on 25/10/2025.
 //
 
-#ifndef HYPERFACTORY_SCHEDULERWORKER_H
-#define HYPERFACTORY_SCHEDULERWORKER_H
+#ifndef CORDS_ENGINE_SCHEDULERWORKER_H
+#define CORDS_ENGINE_SCHEDULERWORKER_H
 #include <cstddef>
 #include <pthread.h>
 #include <set>
@@ -56,4 +56,4 @@ public:
 };
 
 
-#endif //HYPERFACTORY_SCHEDULERWORKER_H
+#endif //CORDS_ENGINE_SCHEDULERWORKER_H

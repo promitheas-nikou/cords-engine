@@ -2,8 +2,8 @@
 // Created by promitheas on 17/10/2025.
 //
 
-#ifndef HYPERFACTORY_WORLDTILE_H
-#define HYPERFACTORY_WORLDTILE_H
+#ifndef CORDS_ENGINE_WORLDTILE_H
+#define CORDS_ENGINE_WORLDTILE_H
 #include <iosfwd>
 
 #include "Coords.h"
@@ -58,4 +58,4 @@ namespace WorldBlockFactory {
 
 };
 
-#endif //HYPERFACTORY_WORLDTILE_H
+#endif //CORDS_ENGINE_WORLDTILE_H

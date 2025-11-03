@@ -2,8 +2,8 @@
 // Created by promitheas on 25/10/2025.
 //
 
-#ifndef HYPERFACTORY_SCHEDULERKERNEL_H
-#define HYPERFACTORY_SCHEDULERKERNEL_H
+#ifndef CORDS_ENGINE_SCHEDULERKERNEL_H
+#define CORDS_ENGINE_SCHEDULERKERNEL_H
 #include <cstddef>
 #include <cstdint>
 
@@ -37,4 +37,4 @@ public:
 };
 
 
-#endif //HYPERFACTORY_SCHEDULERKERNEL_H
+#endif //CORDS_ENGINE_SCHEDULERKERNEL_H

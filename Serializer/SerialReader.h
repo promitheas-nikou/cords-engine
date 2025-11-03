@@ -2,8 +2,8 @@
 // Created by promitheas on 24/10/2025.
 //
 
-#ifndef HYPERFACTORY_SERIALREADER_H
-#define HYPERFACTORY_SERIALREADER_H
+#ifndef CORDS_ENGINE_SERIALREADER_H
+#define CORDS_ENGINE_SERIALREADER_H
 #include <cstdint>
 #include <iostream>
 #include <memory>
@@ -97,4 +97,4 @@ public:
 };
 
 
-#endif //HYPERFACTORY_SERIALREADER_H
+#endif //CORDS_ENGINE_SERIALREADER_H
