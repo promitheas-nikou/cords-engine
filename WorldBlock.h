@@ -2,8 +2,8 @@
 // Created by promitheas on 17/10/2025.
 //
 
-#ifndef HYPERFACTORY_WORLDTILE_H
-#define HYPERFACTORY_WORLDTILE_H
+#ifndef CORDS_ENGINE_WORLDTILE_H
+#define CORDS_ENGINE_WORLDTILE_H
 #include <iosfwd>
 
 #include "Coords.h"
@@ -34,11 +34,11 @@ public:
      */
     virtual bool PrepareTick(SchedulerWorker* worker) const;
 
-    virtual void Serialize(const SerialWriter* writer) const {
+    virtual void Serialize(SerialWriter* writer) const {
         writer->write_uint32(id);
     };
 
-    static WorldBlock* Deserialize(const SerialReader* reader, const Coords& coords);
+    static WorldBlock* Deserialize(SerialReader* reader, const Coords& coords);
 
     virtual void Tick(SchedulerWorker* worker);
     explicit WorldBlock(const BlockID id) : id(id) {}
@@ -58,4 +58,4 @@ namespace WorldBlockFactory {
 
 };
 
-#endif //HYPERFACTORY_WORLDTILE_H
+#endif //CORDS_ENGINE_WORLDTILE_H

@@ -2,8 +2,8 @@
 // Created by promitheas on 18/10/2025.
 //
 
-#ifndef HYPERFACTORY_WORLD_H
-#define HYPERFACTORY_WORLD_H
+#ifndef CORDS_ENGINE_WORLD_H
+#define CORDS_ENGINE_WORLD_H
 #include <cstdint>
 #include <queue>
 #include <set>
@@ -39,4 +39,4 @@ public:
 };
 
 
-#endif //HYPERFACTORY_WORLD_H
+#endif //CORDS_ENGINE_WORLD_H

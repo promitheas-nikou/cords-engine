@@ -2,8 +2,8 @@
 // Created by promitheas on 18/10/2025.
 //
 
-#ifndef HYPERFACTORY_WORLDCHUNKCLUSTER_H
-#define HYPERFACTORY_WORLDCHUNKCLUSTER_H
+#ifndef CORDS_ENGINE_WORLDCHUNKCLUSTER_H
+#define CORDS_ENGINE_WORLDCHUNKCLUSTER_H
 #include <cstring>
 #include <cstdint>
 
@@ -43,4 +43,4 @@ public:
 };
 
 
-#endif //HYPERFACTORY_WORLDCHUNKCLUSTER_H
+#endif //CORDS_ENGINE_WORLDCHUNKCLUSTER_H

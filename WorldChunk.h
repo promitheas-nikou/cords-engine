@@ -2,8 +2,8 @@
 // Created by promitheas on 17/10/2025.
 //
 
-#ifndef HYPERFACTORY_WORLDCHUNK_H
-#define HYPERFACTORY_WORLDCHUNK_H
+#ifndef CORDS_ENGINE_WORLDCHUNK_H
+#define CORDS_ENGINE_WORLDCHUNK_H
 
 #include <stdint.h>
 #include <set>
@@ -44,7 +44,7 @@ public:
         tick_blocks.erase(block);
     }
 
-    void Serialize(const SerialWriter *writer) const;
+    void Serialize(SerialWriter *writer) const;
 
     void Generate();
 
@@ -54,4 +54,4 @@ public:
 };
 
 
-#endif //HYPERFACTORY_WORLDCHUNK_H
+#endif //CORDS_ENGINE_WORLDCHUNK_H

@@ -2,8 +2,8 @@
 // Created by promitheas on 25/10/2025.
 //
 
-#ifndef HYPERFACTORY_SCHEDULERTASK_H
-#define HYPERFACTORY_SCHEDULERTASK_H
+#ifndef CORDS_ENGINE_SCHEDULERTASK_H
+#define CORDS_ENGINE_SCHEDULERTASK_H
 #include <cstdint>
 
 #include "../WorldChunkCluster.h"
@@ -78,4 +78,4 @@ public:
 
 
 
-#endif //HYPERFACTORY_SCHEDULERTASK_H
+#endif //CORDS_ENGINE_SCHEDULERTASK_H

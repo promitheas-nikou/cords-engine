@@ -2,8 +2,8 @@
 // Created by promitheas on 23/10/2025.
 //
 
-#ifndef HYPERFACTORY_COORDS_H
-#define HYPERFACTORY_COORDS_H
+#ifndef CORDS_ENGINE_COORDS_H
+#define CORDS_ENGINE_COORDS_H
 #include <cstdint>
 #include <cstring>
 
@@ -27,4 +27,4 @@ public:
     Coords() = default;
 };
 
-#endif //HYPERFACTORY_COORDS_H
+#endif //CORDS_ENGINE_COORDS_H
