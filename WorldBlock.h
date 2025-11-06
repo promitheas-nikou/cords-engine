@@ -34,11 +34,11 @@ public:
      */
     virtual bool PrepareTick(SchedulerWorker* worker) const;
 
-    virtual void Serialize(const SerialWriter* writer) const {
+    virtual void Serialize(SerialWriter* writer) const {
         writer->write_uint32(id);
     };
 
-    static WorldBlock* Deserialize(const SerialReader* reader, const Coords& coords);
+    static WorldBlock* Deserialize(SerialReader* reader, const Coords& coords);
 
     virtual void Tick(SchedulerWorker* worker);
     explicit WorldBlock(const BlockID id) : id(id) {}

@@ -56,7 +56,7 @@ bool SchedulerWorker::TickChunk(WorldChunk *const chunk) {
     if (!TryLockChunk(chunk))
         return false;
     // printf("Ticking %p\n",chunk);
-    __TEST_EXTRA_WORK();
+    // __TEST_EXTRA_WORK();
     //prepare
     for (const WorldBlock * const block: chunk->tick_blocks) {
         if (!block->PrepareTick(this))

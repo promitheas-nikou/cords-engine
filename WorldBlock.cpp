@@ -12,7 +12,7 @@ bool WorldBlock::PrepareTick(SchedulerWorker *worker) const {
     return true;
 }
 
-WorldBlock * WorldBlock::Deserialize(const SerialReader *reader, const Coords& coords) {
+WorldBlock * WorldBlock::Deserialize(SerialReader *reader, const Coords& coords) {
     const BlockID id = reader->read_uint32();
     return WorldBlockFactory::Generate(id, coords);
 }

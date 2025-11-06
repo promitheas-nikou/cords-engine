@@ -19,4 +19,8 @@ add_executable(CORDS_Engine
         Scheduler/SchedulerWorker.cpp
         Scheduler/TaskQueue.cpp
         Debug/DebugTimer.cpp
-        Debug/DebugTimer.h)
+        Debug/DebugTimer.h
+        Serializer/SerialFileReader.cpp
+        Serializer/SerialFileReader.h
+        Serializer/SerialFileWriter.cpp
+        Serializer/SerialFileWriter.h)

@@ -14,7 +14,7 @@ void WorldChunk::UnlockMutex() {
     pthread_mutex_unlock(&mutex);
 }
 
-void WorldChunk::Serialize(const SerialWriter *writer) const {
+void WorldChunk::Serialize(SerialWriter *writer) const {
     for (size_t i=0;i<total_size;++i) {
         if (blocks[i])
             blocks[i]->Serialize(writer);

@@ -44,7 +44,7 @@ public:
         tick_blocks.erase(block);
     }
 
-    void Serialize(const SerialWriter *writer) const;
+    void Serialize(SerialWriter *writer) const;
 
     void Generate();
 
