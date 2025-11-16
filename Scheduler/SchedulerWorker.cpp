@@ -8,6 +8,7 @@
 
 #include "../WorldBlock.h"
 #include "../Debug/DebugTimer.h"
+#include "../World.h"
 
 void * SchedulerWorker::ThreadInit(void *arg) {
     SchedulerWorker* self = static_cast<SchedulerWorker *>(arg);
@@ -25,12 +26,16 @@ void SchedulerWorker::WorkerLoop() {
         SchedulerTask task = cur_queue->GetNextTask();
         // printf("tasks left %d\n",cur_queue->tasks_count());
         // debug_printdiff("locking");
-
+        WorldChunk * chunk;
+        Coords c;
         switch (task.type) {
             case SchedulerTask::DO_NOTHING:
                 break;
             case SchedulerTask::CHUNK_GEN:
-                //TODO!!!!!!
+                c = task.payload.gen.chunk_coords;
+                chunk = new WorldChunk(c);
+                chunk->Generate();
+                kernel->world->PutNewChunk(c,chunk);
                 break;
             case SchedulerTask::CLUSTER_TICK:
                 this->TickCluster(task.payload.tick.cluster);

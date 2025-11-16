@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <set>
 #include <pthread.h>
+#include <stdatomic.h>
 
 #include "Coords.h"
 #include "Serializer/SerialWriter.h"
@@ -20,7 +21,7 @@ class WorldBlock;
 
 class WorldChunk {
 private:
-    pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+     atomic_int8_t mutex;
 public:
     Coords chunk_coords;
     static constexpr size_t x_size = 16;

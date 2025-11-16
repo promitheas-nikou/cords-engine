@@ -20,17 +20,19 @@ class WorldChunkCluster;
 class World {
 public:
     typedef Coords ChunkId;
-
+    pthread_mutex_t chunk_gen_lock;
     std::unordered_map<ChunkId,WorldChunk*,Coords::Hash> chunks;
     std::unordered_map<ChunkId,WorldChunkCluster*,Coords::Hash> chunk_clusters;
 
     SchedulerKernel* kernel;
 
+    void SortChunkToCluster(ChunkId w, WorldChunk* chunk);
+    void PutNewChunk(ChunkId id, WorldChunk* chunk);
+
     void TickWorld();
     void InitializeKernel(size_t workers);
-    void Generate(size_t workers, int64_t startx, int64_t starty, int64_t startz, int64_t endx, int64_t endy, int64_t endz);
-    void SortChunkToCluster(int64_t x, int64_t y, int64_t z, WorldChunk* chunk);
-    World() = default;
+    void Generate(int64_t startx, int64_t starty, int64_t startz, int64_t endx, int64_t endy, int64_t endz);
+    World();
     ~World() {
         delete kernel;
     }

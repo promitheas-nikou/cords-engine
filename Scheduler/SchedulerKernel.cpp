@@ -6,6 +6,24 @@
 
 #include "../World.h"
 
+void SchedulerKernel::ScheduleChunkCreateArea(uint64_t startx, uint64_t starty, uint64_t startz, uint64_t endx,
+    uint64_t endy, uint64_t endz) {
+    size_t idx=0;
+    for (uint64_t z = startz; z < endz; z++) {
+        for (uint64_t y = starty; y < endy; y++) {
+            for (uint64_t x = startx; x < endx; x++) {
+                task_queues[idx++].Push(SchedulerTask::make_chunk_gen({x,y,z}));
+                if (idx>=number_of_workers)
+                    idx=0;
+            }
+        }
+    }
+    for (idx=0;idx<number_of_workers;idx++) {
+        pthread_cond_broadcast(&task_queues[idx].cond);
+        pthread_mutex_unlock(&task_queues[idx].mutex);
+    }
+}
+
 void SchedulerKernel::ScheduleTick() {
     size_t idx;
     for (idx=0;idx<number_of_workers;idx++) {

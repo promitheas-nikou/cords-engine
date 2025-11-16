@@ -7,11 +7,11 @@
 #include "WorldBlock.h"
 
 bool WorldChunk::TryLockMutex() {
-    return pthread_mutex_trylock(&mutex);
+    return atomic_exchange_explicit(&this->mutex, 1, memory_order_acquire)==0;
 }
 
 void WorldChunk::UnlockMutex() {
-    pthread_mutex_unlock(&mutex);
+    atomic_store_explicit(&this->mutex, 0, memory_order_release);
 }
 
 void WorldChunk::Serialize(SerialWriter *writer) const {

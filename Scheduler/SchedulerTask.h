@@ -68,7 +68,7 @@ public:
     }
 
     static constexpr SchedulerTask make_chunk_gen(const Coords& coords) {
-        return {CLUSTER_TICK, ChunkGen(coords)};
+        return {CHUNK_GEN, ChunkGen(coords)};
     }
 
     static constexpr SchedulerTask make_no_more_tasks() {

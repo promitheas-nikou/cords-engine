@@ -21,7 +21,7 @@ public:
     World* world;
     TaskQueue* task_queues;
 
-    void ScheduleChunkCreateArea();
+    void ScheduleChunkCreateArea(uint64_t startx, uint64_t starty, uint64_t startz, uint64_t endx, uint64_t endy, uint64_t endz);
     void ScheduleTick();
 
     void AwaitAllWorkers() const;
