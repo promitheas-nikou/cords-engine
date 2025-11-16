@@ -23,4 +23,5 @@ add_executable(CORDS_Engine
         Serializer/SerialFileReader.cpp
         Serializer/SerialFileReader.h
         Serializer/SerialFileWriter.cpp
-        Serializer/SerialFileWriter.h)
+        Serializer/SerialFileWriter.h
+)

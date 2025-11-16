@@ -36,6 +36,7 @@ public:
     pthread_t thread;
     SchedulerKernel* kernel;
     size_t id;
+    atomic_bool continue_noncritical;
 
     bool TryLockChunk(WorldChunk *const chunk) {
         if (chunk->TryLockMutex()) {

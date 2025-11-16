@@ -5,6 +5,7 @@
 #include "World.h"
 
 #include <cstdio>
+#include <mutex>
 #include <unistd.h>
 
 #include "WorldChunk.h"
@@ -25,14 +26,21 @@ void printdiff(const char *str) {
     printf("%s: %lf\n",str, diff);
 }
 
+void World::PutNewChunk(ChunkId id, WorldChunk *chunk) {
+    pthread_mutex_lock(&chunk_gen_lock);
+    chunks[id] = chunk;
+    SortChunkToCluster(id,chunk);
+    pthread_mutex_unlock(&chunk_gen_lock);
+}
+
 void World::TickWorld() {
-    clock_gettime(CLOCK_MONOTONIC, &cur);
+    // clock_gettime(CLOCK_MONOTONIC, &cur);
 
     //scheduler.AwaitAll();
     kernel->ScheduleTick();
     kernel->AwaitAllWorkers();
 
-    printdiff("ticktime");
+    // printdiff("ticktime");
 }
 
 void World::InitializeKernel(const size_t workers) {
@@ -40,26 +48,20 @@ void World::InitializeKernel(const size_t workers) {
     kernel->world = this;
 }
 
-void World::Generate(const size_t workers, const int64_t startx, const int64_t starty, const int64_t startz, const int64_t endx, const int64_t endy, const int64_t endz) {
-    for (int64_t z = startz; z < endz; z++) {
-        for (int64_t y = starty; y < endy; y++) {
-            for (int64_t x = startx; x < endx; x++) {
-                ChunkId id = Coords(x, y, z);
-                WorldChunk * chunk = new WorldChunk(id);
-                // chunk->Generate();
-                chunks.emplace(std::pair(id, chunk));
-                //printf("%p -> %lld\n",chunk, id);
-                SortChunkToCluster(x, y, z, chunk);
-            }
-        }
-    }
+void World::Generate(const int64_t startx, const int64_t starty, const int64_t startz, const int64_t endx, const int64_t endy, const int64_t endz) {
+    kernel->ScheduleChunkCreateArea(startx, starty, startz, endx, endy, endz);
+    kernel->AwaitAllWorkers();
 }
 
-void World::SortChunkToCluster(const int64_t x, const int64_t y, const int64_t z, WorldChunk * const chunk) {
-    ChunkId clusterid = Coords(x>>3, y>>2, z>>3);
+void World::SortChunkToCluster(const ChunkId w, WorldChunk * const chunk) {
+    ChunkId clusterid = Coords(w.x>>3, w.y>>2, w.z>>3);
     if (chunk_clusters[clusterid]==nullptr) {
         //printf("clusterid = %lld (%lld, %lld, %lld)\n", clusterid, x>>2, y>>2, z>>2);
         chunk_clusters[clusterid] = new WorldChunkCluster();
     }
-    chunk_clusters[clusterid]->chunks[WorldChunkCluster::ConvertCoords(Coords(x,y,z))] = chunk;
+    chunk_clusters[clusterid]->chunks[WorldChunkCluster::ConvertCoords(w)] = chunk;
+}
+
+World::World() {
+    pthread_mutex_init(&chunk_gen_lock, NULL);
 }
