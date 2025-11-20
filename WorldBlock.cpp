@@ -5,6 +5,7 @@
 #include "WorldBlock.h"
 #include <iostream>
 #include "Blocks/StaticBlock.h"
+#include "Blocks/TestingBlocks.h"
 #include "Scheduler/SchedulerWorker.h"
 
 bool WorldBlock::PrepareTick(SchedulerWorker *worker) const {
@@ -23,13 +24,19 @@ void WorldBlock::Tick(SchedulerWorker *worker)  {
 
 void WorldBlockFactory::Initialize() {
     singletons.emplace(0, nullptr);
-    singletons.emplace(1, new GrassBlock());
+    singletons.emplace(GrassBlock::ID, new GrassBlock());
+    // singletons.emplace(TestingBlock::ID, new TestingBlock());
 }
 
 WorldBlock * WorldBlockFactory::Generate(const BlockID id, const Coords& coords) {
     auto iter = singletons.find(id);
     if (iter == singletons.end()) {
-        return nullptr;
+        switch (id) {
+            case TestingBlock::ID:
+                return new TestingBlock();
+            default:
+                return nullptr;
+        }
     }
     return iter->second;
 }

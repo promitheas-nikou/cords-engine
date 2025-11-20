@@ -20,15 +20,19 @@ public:
         return;
     }
 
-    explicit StaticWorldBlock(const BlockID id) : WorldBlock(id) {}
+    explicit StaticWorldBlock(const BlockID id) : WorldBlock(id) {
+        does_tick = false;
+    }
     ~StaticWorldBlock() override = default;
 };
 
 /** This is a StaticWorldBlock tile. Refrain from manually invoking constructor */
 class GrassBlock final: public StaticWorldBlock {
 public:
-    GrassBlock(): StaticWorldBlock(1) {}
+    static constexpr uint32_t ID = 1;
+    GrassBlock(): StaticWorldBlock(ID) {}
     ~GrassBlock() override = default;
+
 };
 
 #endif //CORDS_ENGINE_STATICBLOCK_H

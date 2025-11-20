@@ -21,7 +21,7 @@ class SchedulerWorker;
 class WorldBlock {
 protected:
 public:
-    const bool does_tick = false;
+    bool does_tick = false;
     typedef uint32_t BlockID;
 
     const BlockID id;
