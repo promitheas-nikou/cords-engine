@@ -15,7 +15,9 @@ public:
     bool operator==(const Coords &other) const {
         return x == other.x && y == other.y && z == other.z;
     }
-
+    uint64_t hash() const {
+        return Hash()(*this);
+    };
     struct Hash {
         size_t operator()(const Coords &k) const {
             const uint64_t h1 = k.x * 0x9e3779b97f4a7c15;

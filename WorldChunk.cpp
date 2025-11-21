@@ -25,7 +25,7 @@ void WorldChunk::Serialize(SerialWriter *writer) const {
 }
 
 void WorldChunk::Generate() {
-    size_t x = 0;
+    size_t x = 4;
     for (size_t i=0;i<x;++i) {
         blocks[i] = WorldBlockFactory::Generate(TestingBlock::ID,{0,0,0});
         tick_blocks.insert(blocks[i]);
@@ -34,6 +34,6 @@ void WorldChunk::Generate() {
         blocks[i]=WorldBlockFactory::Generate(1,{0,0,0});
 }
 
-WorldChunk::WorldChunk(const Coords& coords): chunk_coords{coords} {
+WorldChunk::WorldChunk(const Coords& coords): chunk_coords{coords}, prng(coords.hash()) {
     // this->Generate();
 }

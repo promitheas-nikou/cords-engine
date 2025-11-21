@@ -36,7 +36,9 @@ public:
 
     virtual void Serialize(SerialWriter* writer) const {
         writer->write_uint32(id);
-    };
+    }
+
+    virtual void RandomTick();
 
     static WorldBlock* Deserialize(SerialReader* reader, const Coords& coords);
 

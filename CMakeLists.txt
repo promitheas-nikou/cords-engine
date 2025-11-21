@@ -26,4 +26,6 @@ add_executable(CORDS_Engine
         Serializer/SerialFileWriter.h
         Blocks/TestingBlocks.cpp
         Blocks/TestingBlocks.h
+        random/FastPRNG.cpp
+        random/FastPRNG.h
 )

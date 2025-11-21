@@ -13,6 +13,9 @@ bool WorldBlock::PrepareTick(SchedulerWorker *worker) const {
     return true;
 }
 
+void WorldBlock::RandomTick() {
+}
+
 WorldBlock * WorldBlock::Deserialize(SerialReader *reader, const Coords& coords) {
     const BlockID id = reader->read_uint32();
     return WorldBlockFactory::Generate(id, coords);

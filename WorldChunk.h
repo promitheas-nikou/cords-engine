@@ -11,6 +11,8 @@
 #include <stdatomic.h>
 
 #include "Coords.h"
+#include "WorldBlock.h"
+#include "random/FastPRNG.h"
 #include "Serializer/SerialWriter.h"
 class WorldBlock;
 
@@ -21,9 +23,11 @@ class WorldBlock;
 
 class WorldChunk {
 private:
-     atomic_int8_t mutex;
+    atomic_int8_t mutex;
+    FastPRNG prng;
 public:
     Coords chunk_coords;
+    static constexpr size_t RANDOM_TICK_COUNT = 3;
     static constexpr size_t x_size = 16;
     static constexpr size_t y_size = 16;
     static constexpr size_t z_size = 16;
@@ -39,6 +43,28 @@ public:
 
     void AddTickBlock(WorldBlock* block) {
         tick_blocks.insert(block);
+    }
+
+    void RandomTick() {
+        uint32_t ticked[RANDOM_TICK_COUNT];
+        uint32_t choice;
+        for (uint32_t i=0;i<RANDOM_TICK_COUNT;++i) {
+            bool repeat;
+            do {
+                repeat = false;
+                choice = prng.next();
+                for (uint32_t j=0;j<i;++j) {
+                    if (ticked[j] == choice) {
+                        repeat = true;
+                        break;
+                    }
+                }
+            } while (repeat);
+            ticked[i] = choice;
+        }
+        for (uint32_t i=0;i<RANDOM_TICK_COUNT;++i) {
+            blocks[ticked[i]]->RandomTick();
+        }
     }
 
     void RemoveTickBlock(WorldBlock* block) {
